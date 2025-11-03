@@ -1,25 +1,39 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react'
+import EmployeeLoginPage from './pages/Employee/EmployeeLoginPage'
+import { Routes, Route } from 'react-router-dom';
+import TelegramConnectPage from './pages/Employee/TelegramConnectPage';
+import TopTrackerConnectPage from './pages/Employee/TopTrackerConnectPage';
+import ManagerHomePage from './pages/Manager/ManagerHomePage';
+import ManagerEmployeesPage from './pages/Manager/ManagerEmployeesPage';
+import ManagerProjectsPage from './pages/Manager/ManagerProjectsPage';
+import ManagerDashboard from './pages/Manager/ManagerDashboardPage';
+import EmployeeDashboard from './pages/Employee/EmployeeDashboardPage';
+import SchedulerPage from './pages/SchedulerPage';
 
-function App() {
+
+
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Routes>
+        <Route path='/' element={<EmployeeLoginPage />} />
+        <Route path='/employee/telegram' element={<TelegramConnectPage />} />
+        <Route path='/employee/toptracker' element={<TopTrackerConnectPage />} />
+        <Route path='/employee/dashboard' element={<EmployeeDashboard />} />
+
+        <Route path='/employee/calendar' element={<SchedulerPage />} />
+
+        <Route path='/manager/home' element={<ManagerHomePage />} />
+        <Route path='/manager/employees' element={<ManagerEmployeesPage />} />
+        <Route path='/manager/projects' element={<ManagerProjectsPage />} />
+        <Route path='/manager/dashboard' element={<ManagerDashboard />} />
+
+
+
+
+      </Routes>
     </div>
-  );
+  )
 }
 
 export default App;
