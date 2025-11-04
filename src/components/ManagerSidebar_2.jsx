@@ -12,12 +12,12 @@ const ManagerSidebar = ({
 }) => {
     const navigationLinks = [
         { path: '/manager/dashboard', label: 'Dashboard', icon: LayoutDashboardIcon },
-        { path: '/employees', label: 'Employees', icon: Users },
+        { path: '/manager/employees', label: 'Employees', icon: Users },
         { path: '/projects', label: 'Projects', icon: Folder }
     ];
 
     return (
-        <div className="fixed left-0 top-0 w-64 h-screen bg-white border-r border-gray-200 flex flex-col">
+        <div className="fixed left-0 top-0 w-64 h-screen bg-[#FFFFFF] border-r border-gray-200 flex flex-col">
             {/* Logo Section */}
             <div className="p-6 border-b border-gray-100">
                 <HumanityFounderNavbarLogo />

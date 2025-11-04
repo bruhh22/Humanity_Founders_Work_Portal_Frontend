@@ -18,7 +18,7 @@ const EmployeeLoginPage = () => {
         // Add your login logic here
         // console.log('Login attempt:', { employeeId, password });
         login(formData);
-        navigate('/telegram-connect-page');
+        navigate('/employee/telegram');
     };
 
     return (

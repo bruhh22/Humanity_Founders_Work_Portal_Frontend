@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { PlusCircle, AlertCircle, Plus } from 'lucide-react';
 import ManagerSidebar from '../../components/ManagerSidebar_2';
 import { fetchRedFlagsData, fetchNewlyHiredData } from '../../data/mockEmployeeData';
+import { useNavigate } from 'react-router-dom';
 
 // Red Flag Card Component
 // const RedFlagCard = ({ employee }) => {
@@ -150,6 +151,8 @@ const ManagerDashboard = () => {
     const [newlyHiredLoading, setNewlyHiredLoading] = useState(true);
     const [newlyHiredError, setNewlyHiredError] = useState(null);
 
+    const navigate = useNavigate();
+
     // Fetch Red Flags Data
     useEffect(() => {
         const loadRedFlags = async () => {
@@ -187,7 +190,7 @@ const ManagerDashboard = () => {
     }, []);
 
     return (
-        <div className="flex min-h-screen bg-gray-50">
+        <div className="flex min-h-screen bg-[#F8FAFC]">
 
             <ManagerSidebar activeItem="Dashboard" />
 
@@ -239,7 +242,10 @@ const ManagerDashboard = () => {
                         </p>
 
                         {/* CTA Button */}
-                        <button className="px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white font-medium rounded-xl transition-colors shadow-lg shadow-purple-200 text-lg">
+                        <button
+                            className="px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white font-medium rounded-xl transition-colors shadow-lg shadow-purple-200 text-lg"
+                            onClick={() => navigate('/manager/create-project')}
+                        >
                             Create New Project
                         </button>
                     </div>

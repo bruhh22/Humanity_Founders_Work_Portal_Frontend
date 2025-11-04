@@ -2,12 +2,14 @@ import { ArrowRight, Upload } from 'lucide-react';
 import React, { useState } from 'react'
 import HumanityFounderNavbarLogo from '../../components/HumanityFounderNavbarLogo';
 import HumanityFounderLogo from '../../components/HumanityFounderLogo';
+import { useNavigate } from 'react-router-dom';
 
 const TopTrackerConnectPage = () => {
     const [emailId, setEmailId] = useState('');
     const [password, setPassword] = useState('');
     const [screenshot, setScreenshot] = useState(null);
     const [fileName, setFileName] = useState('');
+    const navigate = useNavigate();
 
     const handleFileUpload = (e) => {
         const file = e.target.files[0];
@@ -25,6 +27,8 @@ const TopTrackerConnectPage = () => {
     const handleNext = () => {
         // Add your logic here
         console.log('Form data:', { emailId, password, screenshot });
+        navigate('/employee/dashboard');
+
     };
 
     return (

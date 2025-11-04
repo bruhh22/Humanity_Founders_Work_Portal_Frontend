@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Search, Bell, Plus } from 'lucide-react';
 import EmployeeSidebar from '../../components/EmployeeSidebar';
 import { fetchMyProjects, fetchMyTasks } from '../../data/mockEmployeeData';
+import AddTaskModal from '../../components/AddTaskModal';
 
 // ProjectCard Sub-component
 const ProjectCard = ({ project }) => {
@@ -67,6 +68,8 @@ const EmployeeDashboard = () => {
     const [tasksLoading, setTasksLoading] = useState(true);
     const [projectsError, setProjectsError] = useState(null);
     const [tasksError, setTasksError] = useState(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
 
     useEffect(() => {
         // Fetch projects
@@ -102,7 +105,7 @@ const EmployeeDashboard = () => {
     }, []);
 
     return (
-        <div className="flex h-screen bg-gray-50">
+        <div className="flex h-screen bg-[#F8FAFC]">
             {/* Sidebar */}
             <EmployeeSidebar />
 
@@ -197,7 +200,7 @@ const EmployeeDashboard = () => {
                     <div className="mb-8">
                         <div className="flex items-center justify-between mb-6">
                             <h2 className="text-2xl font-bold text-gray-900">My Tasks</h2>
-                            <button className="flex items-center gap-2 bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                            <button onClick={() => setIsModalOpen(true)} className="flex items-center gap-2 bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
                                 <Plus className="w-5 h-5" />
                                 Add Task
                             </button>
@@ -221,6 +224,10 @@ const EmployeeDashboard = () => {
                     </div>
                 </div>
             </div>
+            <AddTaskModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+            />
         </div>
     );
 };

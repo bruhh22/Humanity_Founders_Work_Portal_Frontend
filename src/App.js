@@ -9,6 +9,9 @@ import ManagerProjectsPage from './pages/Manager/ManagerProjectsPage';
 import ManagerDashboard from './pages/Manager/ManagerDashboardPage';
 import EmployeeDashboard from './pages/Employee/EmployeeDashboardPage';
 import SchedulerPage from './pages/SchedulerPage';
+import OnboardingTutorialScreen from './pages/Employee/OnboardingTutorialPage';
+import CreateProjectPage from './components/CreateProjectPage';
+import OnboardingWelcomePage from './pages/Employee/onboardingWelcomePage';
 
 
 
@@ -16,10 +19,13 @@ const App = () => {
   return (
     <div>
       <Routes>
-        <Route path='/' element={<EmployeeLoginPage />} />
+        <Route path='/' element={<OnboardingWelcomePage />} />
+        <Route path='/employee/login' element={<EmployeeLoginPage />} />
         <Route path='/employee/telegram' element={<TelegramConnectPage />} />
         <Route path='/employee/toptracker' element={<TopTrackerConnectPage />} />
         <Route path='/employee/dashboard' element={<EmployeeDashboard />} />
+        <Route path='/employee/onboarding' element={<OnboardingTutorialScreen />} />
+
 
         <Route path='/employee/calendar' element={<SchedulerPage />} />
 
@@ -27,6 +33,8 @@ const App = () => {
         <Route path='/manager/employees' element={<ManagerEmployeesPage />} />
         <Route path='/manager/projects' element={<ManagerProjectsPage />} />
         <Route path='/manager/dashboard' element={<ManagerDashboard />} />
+        <Route path='/manager/create-project' element={<CreateProjectPage />} />
+
 
 
 
