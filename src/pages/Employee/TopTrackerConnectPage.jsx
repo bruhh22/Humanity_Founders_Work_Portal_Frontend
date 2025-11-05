@@ -3,13 +3,14 @@ import React, { useState } from 'react'
 import HumanityFounderNavbarLogo from '../../components/HumanityFounderNavbarLogo';
 import HumanityFounderLogo from '../../components/HumanityFounderLogo';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
+
 
 const TopTrackerConnectPage = () => {
-    const [emailId, setEmailId] = useState('');
-    const [password, setPassword] = useState('');
+    const [toptrackerId, setToptrackerId] = useState('');
     const [screenshot, setScreenshot] = useState(null);
     const [fileName, setFileName] = useState('');
-    const navigate = useNavigate();
+    const navigate = useNavigate()
 
     const handleFileUpload = (e) => {
         const file = e.target.files[0];
@@ -24,11 +25,25 @@ const TopTrackerConnectPage = () => {
         }
     };
 
-    const handleNext = () => {
+    const handleNext = async() => {
         // Add your logic here
-        console.log('Form data:', { emailId, password, screenshot });
+       
         navigate('/employee/dashboard');
 
+        try {
+             const formData = new FormData()
+             formData.append("toptrackerid",toptrackerId)
+             formData.append("toptrackersnap",screenshot)
+             const response = await axios.put("http://localhost:5000/api/v1/employee/updatedetails",formData,{withCredentials:true})
+             console.log(response)
+            console.log('Form data:', { toptrackerId, screenshot });
+            setToptrackerId("")
+            setScreenshot("")
+            setFileName(null)
+            navigate("/employee/dashboard")
+        } catch (error) {
+            console.log("Something Went Wrong",error.message)
+        }
     };
 
     return (
@@ -61,27 +76,13 @@ const TopTrackerConnectPage = () => {
                             {/* Email ID Field */}
                             <div>
                                 <label htmlFor="emailId" className="font-instrument text-[20px] font-medium block text-gray-900 mb-3">
-                                    Email ID :
+                                    Top Tracker ID :
                                 </label>
                                 <input
                                     type="email"
                                     id="emailId"
-                                    value={emailId}
-                                    onChange={(e) => setEmailId(e.target.value)}
-                                    className="w-full px-4 py-4 border border-gray-300 rounded-[10px] focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent text-gray-900"
-                                />
-                            </div>
-
-                            {/* Password Field */}
-                            <div>
-                                <label htmlFor="password" className="font-instrument text-[20px] font-medium block text-gray-900 mb-3">
-                                    Password :
-                                </label>
-                                <input
-                                    type="password"
-                                    id="password"
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
+                                    value={toptrackerId}
+                                    onChange={(e) => setToptrackerId(e.target.value)}
                                     className="w-full px-4 py-4 border border-gray-300 rounded-[10px] focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent text-gray-900"
                                 />
                             </div>

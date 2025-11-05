@@ -5,6 +5,7 @@ import { ArrowRight, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import GradientProgressBar from '../../components/GradientProgressBar';
 import { useAuthStore } from '../../store/useAuthStore';
+import axios from 'axios';
 
 const EmployeeLoginPage = () => {
     const [formData, setFormData] = useState({
@@ -14,11 +15,29 @@ const EmployeeLoginPage = () => {
     const navigate = useNavigate();
     const { login, isLoggingIn } = useAuthStore();
 
-    const handleNext = () => {
+    const handleNext = async() => {
         // Add your login logic here
         // console.log('Login attempt:', { employeeId, password });
         login(formData);
         navigate('/employee/telegram');
+        try {
+            const response = await axios.post("http://localhost:5000/api/v1/employee/login",{
+                id:formData.employeeId,
+                password:formData.password
+            },{withCredentials:true})
+            console.log(response.data)
+            setFormData({...formData,employeeId:""})
+            setFormData({...formData,password:""})
+            // login(formData);
+            if(response.data.message.telegramid && response.data.message.topTrackerid){
+              navigate('/employee/dashboard');
+            }else{
+                navigate('/employee/telegram');
+            }
+            
+        } catch (error) {
+            console.log("Error in running Api",error.message)
+        }
     };
 
     return (

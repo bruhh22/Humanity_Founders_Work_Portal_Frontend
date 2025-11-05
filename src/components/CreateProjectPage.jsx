@@ -5,6 +5,7 @@ import 'react-datepicker/dist/react-datepicker.css';
 import { Calendar, Search } from 'lucide-react'
 import ManagerSidebar from './ManagerSidebar_2';
 import { fetchEmployeesListData } from '../data/mockEmployeeData';
+import axios from 'axios'
 
 // Custom styles for react-select to match the design
 const customSelectStyles = {
@@ -63,17 +64,9 @@ const CreateProjectPage = () => {
         const loadEmployees = async () => {
             try {
                 setLoading(true);
-                const data = await fetchEmployeesListData();
-
-                // Format data for react-select
-                const formattedEmployees = data.map(emp => ({
-                    value: emp.id,
-                    label: emp.name,
-                    post: emp.post,
-                    avatar: emp.profilePictureUrl
-                }));
-
-                setAllEmployees(formattedEmployees);
+                const response = await axios.get("http://localhost:5000/api/v1/employee/getallusers", {withCredentials: true,});
+                const allUsersData = response.data.message
+                setAllEmployees(allUsersData);
             } catch (error) {
                 console.error('Error loading employees:', error);
             } finally {
@@ -85,18 +78,18 @@ const CreateProjectPage = () => {
     }, []);
 
     // Handle form submission
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        
 
-        const projectData = {
-            projectName,
-            projectLeader: projectLeader?.value,
-            startDate,
-            endDate,
-            teamMembers: teamMembers.map(member => member.value)
-        };
-
-        console.log('Creating project:', projectData);
+        const response = await axios.post("http://localhost:5000/api/v1/manager/addproject",{
+            title:projectName,
+            projectleader:projectLeader?.value,
+            startdate:startDate,
+            enddate:endDate,
+            employeeAlloted:teamMembers.map(member => member.value)
+        },{withCredentials:true})
+        console.log('Creating project:', response);
 
         // Add your API call here
         alert('Project created successfully!');
@@ -169,7 +162,7 @@ const CreateProjectPage = () => {
                                 <Select
                                     value={projectLeader}
                                     onChange={setProjectLeader}
-                                    options={allEmployees}
+                                    options={allEmployees.map(emp => ({value: emp._id,label: emp.name,avatar: emp.profilepicture,post: emp.designation}))}
                                     isLoading={loading}
                                     isClearable
                                     placeholder="Search for any employee"
@@ -233,7 +226,7 @@ const CreateProjectPage = () => {
                                     isMulti
                                     value={teamMembers}
                                     onChange={setTeamMembers}
-                                    options={allEmployees}
+                                    options={allEmployees.map(emp => ({value: emp._id,label: emp.name,avatar: emp.profilepicture,post: emp.designation}))}
                                     isLoading={loading}
                                     placeholder="Search for any employee"
                                     formatOptionLabel={formatOptionLabel}

@@ -5,6 +5,7 @@ import ManagerSidebar from '../../components/ManagerSidebar_2';
 import ManagerEmployeeProfile from '../../components/ManagerEmployeeProfile';
 import { fetchEmployeesListData } from '../../data/mockEmployeeData';
 import { AddEmployeeModal } from '../../components/AddEmployeeButton';
+import axios from 'axios'
 
 // Main ManagerEmployeesPage Component
 const ManagerEmployeesPage = () => {
@@ -20,10 +21,11 @@ const ManagerEmployeesPage = () => {
         const loadEmployees = async () => {
             try {
                 setLoading(true);
-                const data = await fetchEmployeesListData();
-                setEmployeesList(data);
-                if (data.length > 0) {
-                    setSelectedEmployeeId(data[0].id);
+                 const response = await axios.get("http://localhost:5000/api/v1/employee/getallusers", {withCredentials: true,});
+                const allUsersData = response.data.message
+                setEmployeesList(allUsersData);
+                if (allUsersData.length > 0) {
+                    setSelectedEmployeeId(allUsersData[0].id);
                 }
             } catch (err) {
                 setError(err.message);
@@ -111,22 +113,22 @@ const ManagerEmployeesPage = () => {
                                     <div className="space-y-3">
                                         {filteredEmployees.map((employee) => (
                                             <button
-                                                key={employee.id}
-                                                onClick={() => setSelectedEmployeeId(employee.id)}
-                                                className={`w-full flex items-center justify-between p-4 rounded-xl transition-all ${selectedEmployeeId === employee.id
+                                                key={employee._id}
+                                                onClick={() => setSelectedEmployeeId(employee._id)}
+                                                className={`w-full flex items-center justify-between p-4 rounded-xl transition-all ${selectedEmployeeId === employee._id
                                                     ? 'bg-purple-100 border-2 border-purple-500'
                                                     : 'bg-white border border-gray-200 hover:border-purple-300'
                                                     }`}
                                             >
                                                 <div className="flex items-center gap-3">
                                                     <img
-                                                        src={employee.profilePictureUrl}
+                                                        src={employee.profilepicture}
                                                         alt={employee.name}
                                                         className="w-12 h-12 rounded-full object-cover"
                                                     />
                                                     <div className="text-left">
                                                         <h3 className="font-semibold text-gray-900">{employee.name}</h3>
-                                                        <p className="text-sm text-gray-500">{employee.post}</p>
+                                                        <p className="text-sm text-gray-500">{employee.designation}</p>
                                                     </div>
                                                 </div>
                                                 <ChevronRight className="text-gray-400" size={20} />

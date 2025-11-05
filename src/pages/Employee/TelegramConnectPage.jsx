@@ -3,6 +3,7 @@ import HumanityFounderNavbarLogo from '../../components/HumanityFounderNavbarLog
 import HumanityFounderLogo from '../../components/HumanityFounderLogo';
 import { ArrowRight, Upload } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 const TelegramConnectPage = () => {
     const [telegramId, setTelegramId] = useState('');
@@ -24,10 +25,24 @@ const TelegramConnectPage = () => {
         }
     };
 
-    const handleNext = () => {
+    const handleNext = async() => {
         // Add your logic here
-        console.log('Form data:', { telegramId, inputField2, screenshot });
-        navigate('/employee/toptracker');
+       try {
+         const formData = new FormData()
+         formData.append("telegramid",telegramId)
+         formData.append("phonenumber",inputField2)
+         formData.append("telegramsnap",screenshot)
+         const response = await axios.put("http://localhost:5000/api/v1/employee/updatedetails",formData,{withCredentials:true})
+         console.log(response)
+         console.log('Form data:', { telegramId, inputField2, screenshot });
+         setTelegramId("")
+         setInputField2("")
+         setScreenshot("")
+         setFileName(null)
+         navigate('/employee/toptracker');
+       } catch (error) {
+        console.log("Something Went Wrong",error.message)
+       }
 
     };
 
@@ -72,10 +87,10 @@ const TelegramConnectPage = () => {
                                 />
                             </div>
 
-                            {/* Input Field 2
+                            {/* Input Field 2 */}
                             <div>
                                 <label htmlFor="inputField2" className=" font-instrument text-[20px] font-medium block text-[#4C4C4C] mb-3">
-                                    Input field 2 :
+                                    Phone Number :
                                 </label>
                                 <input
                                     type="text"
@@ -84,7 +99,7 @@ const TelegramConnectPage = () => {
                                     onChange={(e) => setInputField2(e.target.value)}
                                     className="w-full px-4 py-4 border border-gray-300 rounded-[10px] focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent text-gray-900"
                                 />
-                            </div> */}
+                            </div>
 
                             {/* Attach Screenshot Field */}
                             <div>
@@ -97,7 +112,6 @@ const TelegramConnectPage = () => {
                                         id="screenshot"
                                         accept=".jpg,.jpeg,.png"
                                         onChange={handleFileUpload}
-                                        placeholder='JPG/PNG format only'
                                         className="hidden"
                                     />
                                     <label
@@ -110,7 +124,7 @@ const TelegramConnectPage = () => {
                                         <Upload className="text-gray-400" size={20} />
                                     </label>
                                 </div>
-                                {/* <p className="text-gray-400 text-sm mt-2">JPG/PNG format only</p> */}
+                                <p className="text-gray-400 text-sm mt-2">JPG/PNG format only</p>
                             </div>
 
                             {/* Next Button */}

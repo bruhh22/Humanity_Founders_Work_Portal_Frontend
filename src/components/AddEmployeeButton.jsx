@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { X, ChevronDown } from 'lucide-react';
+import axios from 'axios';
 
 // Reusable Status Dropdown Component
 const StatusDropdown = ({ value, onChange, className = '' }) => {
     const [isOpen, setIsOpen] = useState(false);
 
     const statusOptions = [
-        { value: 'paid', label: 'Active and Paid', color: 'text-green-600' },
-        { value: 'unpaid', label: 'Active and Unpaid', color: 'text-red-600' }
+        { value: 'Active & Paid', label: 'Active & Paid', color: 'text-green-600' },
+        { value: 'Active & Unpaid', label: 'Active & Unpaid', color: 'text-red-600' },
+        { value: 'Onboarding', label: 'Onboarding', color: 'text-gray-600' }
     ];
 
     const selectedOption = statusOptions.find(opt => opt.value === value) || statusOptions[0];
@@ -40,7 +42,7 @@ const StatusDropdown = ({ value, onChange, className = '' }) => {
                                     onChange(option.value);
                                     setIsOpen(false);
                                 }}
-                                className={`w-full px-4 py-3 text-left transition-colors ${option.value === 'paid'
+                                className={`w-full px-4 py-3 text-left transition-colors ${option.value === 'Active & Paid'
                                     ? 'text-green-600 hover:bg-green-50'
                                     : 'text-red-600 hover:bg-red-50'
                                     }`}
@@ -60,18 +62,25 @@ const AddEmployeeModal = ({ isOpen, onClose }) => {
     const [formData, setFormData] = useState({
         name: '',
         email: '',
-        status: 'paid',
-        designation: ''
+        status: 'Onboarding',
+        designation: '',
+        password:''
     });
 
-    const handleSubmit = () => {
-        console.log('Form submitted:', formData);
-        // Add your form submission logic here
-        onClose();
+    const handleSubmit = async() => {
+       try {
+         const response = await axios.post("http://localhost:5000/api/v1/manager/addemployee",formData,{withCredentials:true})
+         console.log('Form submitted:', response.data);
+         // Add your form submission logic here
+         onClose();
+       } catch (error) {
+         console.log("Error due to value mismatch",error.message)
+       }
     };
 
     const handleGeneratePassword = () => {
         const password = Math.random().toString(36).slice(-8);
+        formData.password=password
         alert(`Generated Password: ${password}`);
         // Add your password generation logic here
     };
@@ -156,16 +165,28 @@ const AddEmployeeModal = ({ isOpen, onClose }) => {
                                 placeholder=""
                             />
                         </div>
+                        {/* <div>
+                            <label className="block text-gray-700 text-base mb-2">
+                                Generate Password :
+                            </label>
+                            <input
+                                type="text"
+                                value={formData.password}
+                                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                                placeholder=""
+                            />
+                        </div> */}
                     </div>
 
                     {/* Generate Password Button */}
                     <div className="flex justify-center mt-12">
                         <button
                             type="button"
-                            onClick={handleGeneratePassword}
+                            onClick={formData.password === ""?handleGeneratePassword:handleSubmit}
                             className="px-8 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium text-base"
                         >
-                            Generate Password
+                            {formData.password === ""?"Generate Password":"Add Employee"}
                         </button>
                     </div>
                 </div>

@@ -3,13 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { Home, Users, FileText, Settings, Folder, Calendar, LayoutDashboard } from 'lucide-react';
 import HumanityFounderNavbarLogo from './HumanityFounderNavbarLogo';
 
-const EmployeeSidebar = ({
-    userData = {
-        name: "Aishwarya Gupta",
-        designation: "UI/UX Designer",
-        profilePictureUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1W8qJn4Eqpwi3dsUjRi2HqDnAnbAh_wp3Ug&s"
-    }
-}) => {
+const EmployeeSidebar = ({userData}) => {
     const navigationLinks = [
         { path: '/employee/dashboard', label: 'Dashboard', icon: LayoutDashboard },
         { path: '/employee/projects', label: 'Projects', icon: Folder },
@@ -81,7 +75,7 @@ const EmployeeSidebar = ({
                 <div className="px-4 py-4 bg-gray-50">
                     <div className="flex items-center gap-3">
                         <img
-                            src={userData.profilePictureUrl}
+                            src={userData.profilepicture}
                             alt={userData.name}
                             className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm"
                         />

@@ -3,6 +3,7 @@ import { PlusCircle, AlertCircle, Plus } from 'lucide-react';
 import ManagerSidebar from '../../components/ManagerSidebar_2';
 import { fetchRedFlagsData, fetchNewlyHiredData } from '../../data/mockEmployeeData';
 import { useNavigate } from 'react-router-dom';
+import axios from "axios"
 
 // Red Flag Card Component
 // const RedFlagCard = ({ employee }) => {
@@ -48,7 +49,7 @@ const RedFlagCard = ({ employee }) => {
                     <div className="relative">
                         <div className="w-20 h-20 rounded-full bg-gray-300 flex-shrink-0">
                             <img
-                                src={employee.profilePictureUrl}
+                                src={employee.profilepicture}
                                 className="w-20 h-20 rounded-full object-cover flex-shrink-0"
                             />
                         </div>
@@ -66,7 +67,7 @@ const RedFlagCard = ({ employee }) => {
                             {employee.designation}
                         </p>
                         <p className="text-[15px] text-[#D0021B]">
-                            <span className="font-medium">Reason:</span> {employee.warning}
+                            <span className="font-medium">Reason:</span> {employee.redflagReason}
                         </p>
                     </div>
                 </div>
@@ -112,7 +113,7 @@ const NewlyHiredCard = ({ employee }) => {
             <div className="flex items-center gap-6 mb-6">
                 {/* Profile Image */}
                 <img
-                    src={employee.profilePictureUrl || 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200'}
+                    src={employee.profilepicture || 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200'}
                     alt={employee.name}
                     className="w-28 h-28 rounded-full object-cover flex-shrink-0"
                 />
@@ -126,7 +127,7 @@ const NewlyHiredCard = ({ employee }) => {
                         {employee.designation}
                     </p>
                     <p className="text-[15px] text-[#C3C3C3]">
-                        <span className="font-normal">Start Date:</span> {employee.joiningDate}
+                        <span className="font-normal">Start Date:</span> { new Date(employee.createdAt).toLocaleDateString("en-IN", {day: "2-digit",month: "short",year: "numeric"})}
                     </p>
                 </div>
             </div>
@@ -159,8 +160,9 @@ const ManagerDashboard = () => {
             try {
                 setRedFlagsLoading(true);
                 setRedFlagsError(null);
-                const data = await fetchRedFlagsData();
-                setRedFlagsData(data);
+                const response = await axios.get("http://localhost:5000/api/v1/manager/redflag")
+                // console.log(response.data.message)
+                setRedFlagsData(response.data.message);
             } catch (error) {
                 setRedFlagsError(error.message || 'Failed to load red flags data');
             } finally {
@@ -177,8 +179,9 @@ const ManagerDashboard = () => {
             try {
                 setNewlyHiredLoading(true);
                 setNewlyHiredError(null);
-                const data = await fetchNewlyHiredData();
-                setNewlyHiredData(data);
+               const response = await axios.get("http://localhost:5000/api/v1/manager/categorywiseemployee")
+                console.log(response.data.message)
+                setNewlyHiredData(response.data.message);
             } catch (error) {
                 setNewlyHiredError(error.message || 'Failed to load newly hired data');
             } finally {
