@@ -85,7 +85,7 @@ const OnboardingTutorialScreen = () => {
                 {/* Next Button */}
                 <button
                     onClick={handleNext}
-                    className="group flex items-center gap-3 px-12 py-4 bg-[#7C3AED] text-white rounded-xl hover:bg-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl font-semibold text-lg"
+                    className="group flex items-center gap-3 px-12 py-4 bg-[#7C3AED] text-white rounded-xl hover:bg-[#5A31A0] transition-all duration-300 shadow-lg hover:shadow-xl font-semibold text-lg"
                 >
                     Next
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

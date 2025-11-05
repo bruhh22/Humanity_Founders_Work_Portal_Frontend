@@ -12,6 +12,7 @@ import SchedulerPage from './pages/SchedulerPage';
 import OnboardingTutorialScreen from './pages/Employee/OnboardingTutorialPage';
 import CreateProjectPage from './components/CreateProjectPage';
 import OnboardingWelcomePage from './pages/Employee/onboardingWelcomePage';
+import EmployeeProjectsPage from './pages/Employee/EmployeeProjectsPage';
 
 
 
@@ -24,6 +25,8 @@ const App = () => {
         <Route path='/employee/telegram' element={<TelegramConnectPage />} />
         <Route path='/employee/toptracker' element={<TopTrackerConnectPage />} />
         <Route path='/employee/dashboard' element={<EmployeeDashboard />} />
+        <Route path='/employee/projects' element={<EmployeeProjectsPage />} />
+
         <Route path='/employee/onboarding' element={<OnboardingTutorialScreen />} />
 
 

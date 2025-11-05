@@ -50,20 +50,20 @@ const ManagerEmployeesPage = () => {
                 {/* Header */}
                 <div className="p-6 bg-[#F8FAFC] ">
                     <div className="flex items-center justify-between mb-6">
-                        <div>
+                        <div className='ml-[50px]'>
                             <h1 className="text-3xl font-bold text-gray-900">Employees</h1>
                             <p className="text-gray-500 text-sm mt-1">Manage and view details for all employees</p>
                         </div>
-                        <button onClick={() => setIsModalOpen(true)} className="flex items-center gap-2 px-4 py-2 bg-[#7C3AED] text-white rounded-lg hover:bg-purple-700 transition-colors font-medium">
+                        <button onClick={() => setIsModalOpen(true)} className="flex items-center gap-2 px-4 py-2 bg-[#7C3AED] text-white rounded-lg hover:bg-[#5A31A0] transition-colors font-medium mr-10">
                             <Plus size={20} />
                             Add Employee
                         </button>
                     </div>
                 </div>
                 <div className='grid grid-cols-2 items-start'>
-                    <div className="flex justify-center items-center w-full m-5">
+                    <div className="flex justify-center items-center w-full m-3 mr-10">
 
-                        <div className='w-[600px] align-center'>
+                        <div className='w-[700px] align-center'>
                             {/* Search Bar */}
                             <div className="ml-5 relative mb-4">
                                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />

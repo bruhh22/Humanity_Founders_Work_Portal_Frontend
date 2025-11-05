@@ -1,6 +1,6 @@
 import React from 'react'
-import ManagerSidebar from '../../components/ManagerSidebar'
 import ManagerHeader from '../../components/ManagerHeader';
+import ManagerSidebar from '../../components/ManagerSidebar_2';
 
 const ManagerProjectsPage = () => {
     return (

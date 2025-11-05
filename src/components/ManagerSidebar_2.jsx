@@ -13,7 +13,7 @@ const ManagerSidebar = ({
     const navigationLinks = [
         { path: '/manager/dashboard', label: 'Dashboard', icon: LayoutDashboardIcon },
         { path: '/manager/employees', label: 'Employees', icon: Users },
-        { path: '/projects', label: 'Projects', icon: Folder }
+        { path: '/manager/projects', label: 'Projects', icon: Folder }
     ];
 
     return (

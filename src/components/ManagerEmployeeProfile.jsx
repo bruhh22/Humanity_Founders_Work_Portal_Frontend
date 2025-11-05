@@ -79,13 +79,13 @@ const UpdatesTab = ({ updates }) => {
 
     return (
         <div className="mt-6">
-            <div className="bg-white rounded-2xl border border-gray-200 p-6">
+            <div className="bg-white rounded-2xl border border-gray-200 p-3">
                 {/* Weekday headers */}
-                <div className="grid grid-cols-7 gap-2 mb-4">
+                <div className="grid grid-cols-7 gap-2 mb-1">
                     {weekDays.map((day, index) => (
                         <div
                             key={day}
-                            className={`text-center py-3 text-sm font-medium ${index === 0 ? 'text-purple-600' : 'text-gray-500'
+                            className={`text-center py-3 text-sm rounded-lg bg-[#F5F5F5] font-medium ${index === 0 ? 'text-purple-600' : 'text-gray-500'
                                 }`}
                         >
                             {day}
@@ -94,7 +94,7 @@ const UpdatesTab = ({ updates }) => {
                 </div>
 
                 {/* Calendar grid */}
-                <div className="grid grid-cols-7 gap-2">
+                <div className="grid grid-cols-7 gap-0  rounded-lg overflow-hidden">
                     {/* Empty cells before month starts */}
                     {Array.from({ length: firstDayOffset }).map((_, i) => (
                         <div key={`empty-${i}`} className="aspect-square" />
@@ -104,7 +104,7 @@ const UpdatesTab = ({ updates }) => {
                     {updates.calendar.days.map((day) => (
                         <div
                             key={day}
-                            className={`aspect-square flex items-center justify-center text-base ${day === updates.calendar.selectedDate
+                            className={`aspect-square flex items-center justify-center text-base m-1 border border-gray-300 ${day === updates.calendar.selectedDate
                                 ? 'bg-purple-100 border-2 border-purple-600 rounded-lg text-purple-600 font-semibold'
                                 : 'text-gray-600 hover:bg-gray-50 rounded-lg'
                                 }`}
@@ -225,11 +225,11 @@ const ManagerEmployeeProfile = ({ employeeId = 'EMP001' }) => {
                         <h1 className="text-xl font-bold text-gray-900 mb-2">{employeeData.name}</h1>
                         <p className="text-lg text-gray-500 mb-6">{employeeData.designation}</p>
                         <div className="flex gap-3">
-                            <button className="flex items-center gap-2 px-6 py-3 bg-[#7C3AED] text-white rounded-lg hover:bg-purple-700 transition-colors font-medium">
+                            <button className="flex items-center gap-2 px-6 py-3 bg-[#7C3AED] text-white rounded-lg hover:bg-[#5A31A0] transition-colors font-medium">
                                 <Calendar size={20} />
                                 Schedule Task
                             </button>
-                            <button className="flex items-center gap-2 px-6 py-3 bg-[#7C3AED] text-white rounded-lg hover:bg-purple-700 transition-colors font-medium">
+                            <button className="flex items-center gap-2 px-6 py-3 bg-[#7C3AED] text-white rounded-lg hover:bg-[#5A31A0] transition-colors font-medium">
                                 <Mail size={20} />
                                 Send email
                             </button>
@@ -260,7 +260,7 @@ const ManagerEmployeeProfile = ({ employeeId = 'EMP001' }) => {
             </div>
 
             {/* Tab Content */}
-            <div className="bg-white rounded-b-3xl p-8 shadow-sm">
+            <div className="bg-white rounded-b-3xl shadow-sm">
                 {activeTab === 'Projects' && <ProjectsTab projects={employeeData.projects} />}
                 {activeTab === 'TopTracker' && <TopTrackerTab logs={employeeData.topTrackerLogs} />}
                 {activeTab === 'Updates' && <UpdatesTab updates={employeeData.updates} />}

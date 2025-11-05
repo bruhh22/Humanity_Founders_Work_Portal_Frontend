@@ -125,7 +125,7 @@ const SchedulerPage = () => {
                         <h1 className="text-xl font-bold text-gray-900">Scheduler</h1>
                     </div>
 
-                    <button className="w-full flex items-center justify-center gap-2 bg-[#7C3AED] text-white px-4 py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                    <button className="w-full flex items-center justify-center gap-2 bg-[#7C3AED] text-white px-4 py-3 rounded-lg hover:bg-[#5A31A0] transition-colors">
                         <Plus className="w-5 h-5" />
                         Create
                     </button>

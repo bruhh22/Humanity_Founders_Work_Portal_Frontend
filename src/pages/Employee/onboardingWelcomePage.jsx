@@ -62,7 +62,7 @@ const OnboardingWelcomePage = () => {
                     {/* Next Button */}
                     <button
                         onClick={handleNext}
-                        className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-[#7C3AED] text-white rounded-xl hover:bg-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl font-semibold text-lg group"
+                        className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-[#7C3AED] text-white rounded-xl hover:bg-[#5A31A0] transition-all duration-300 shadow-lg hover:shadow-xl font-semibold text-lg group"
                     >
                         Next
                         <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

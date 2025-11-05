@@ -110,9 +110,9 @@ const EmployeeDashboard = () => {
             <EmployeeSidebar />
 
             {/* Main Content */}
-            <div className="flex-1 ml-64 overflow-y-auto bg-white">
+            <div className="flex-1 ml-64 overflow-y-auto bg-[#F8FAFC]">
                 {/* Header */}
-                <div className="sticky top-0 bg-white border-b border-gray-200 px-8 py-4 z-10">
+                <div className="sticky top-0 bg-[#F8FAFC]  px-8 py-4 z-10">
                     <div className="flex items-center justify-between">
                         {/* Search Bar */}
                         <div className="flex-1 ">
@@ -148,7 +148,7 @@ const EmployeeDashboard = () => {
                         </div>
                         {/* Notification Icon */}
                         <button className="ml-4 relative p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                            <Bell className="w-6 h-6 text-purple-600" />
+                            <Bell className="w-9 h-9 text-purple-600 fill-[#7C3AED]" />
                             <span className="absolute top-1 right-1 w-2 h-2 bg-purple-600 rounded-full"></span>
                         </button>
                     </div>
@@ -173,10 +173,10 @@ const EmployeeDashboard = () => {
                     <div className="mb-8">
                         <div className="flex items-center justify-between mb-6">
                             <h2 className="text-2xl font-bold text-gray-900">My Projects</h2>
-                            <button className="flex items-center gap-2 bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                            {/* <button className="flex items-center gap-2 bg-[#7C3AED] text-white px-4 py-2 rounded-lg hover:bg-[#5A31A0] transition-colors">
                                 <Plus className="w-5 h-5" />
                                 New Project
-                            </button>
+                            </button> */}
                         </div>
 
                         {projectsLoading ? (
@@ -200,7 +200,7 @@ const EmployeeDashboard = () => {
                     <div className="mb-8">
                         <div className="flex items-center justify-between mb-6">
                             <h2 className="text-2xl font-bold text-gray-900">My Tasks</h2>
-                            <button onClick={() => setIsModalOpen(true)} className="flex items-center gap-2 bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                            <button onClick={() => setIsModalOpen(true)} className="flex items-center gap-2 bg-[#7C3AED] text-white px-4 py-2 rounded-lg hover:bg-[#5A31A0] transition-colors">
                                 <Plus className="w-5 h-5" />
                                 Add Task
                             </button>

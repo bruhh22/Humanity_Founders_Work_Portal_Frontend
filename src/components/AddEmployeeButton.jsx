@@ -87,7 +87,7 @@ const AddEmployeeModal = ({ isOpen, onClose }) => {
             />
 
             {/* Modal */}
-            <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-4xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div className="relative bg-[#F8FAFC] rounded-2xl shadow-2xl w-full max-w-4xl mx-4 max-h-[90vh] overflow-y-auto">
                 {/* Header */}
                 <div className="flex items-center justify-between p-8 border-b border-gray-200">
                     <h2 className="text-4xl font-bold text-gray-900">Add Employee</h2>
@@ -163,7 +163,7 @@ const AddEmployeeModal = ({ isOpen, onClose }) => {
                         <button
                             type="button"
                             onClick={handleGeneratePassword}
-                            className="px-8 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium text-base"
+                            className="px-8 py-3 bg-[#7C3AED] text-white rounded-lg hover:bg-[#5A31A0] transition-colors font-medium text-base"
                         >
                             Generate Password
                         </button>

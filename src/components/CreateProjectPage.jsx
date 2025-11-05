@@ -247,7 +247,7 @@ const CreateProjectPage = () => {
                             <div className="flex justify-end">
                                 <button
                                     type="submit"
-                                    className="px-8 py-3 bg-[#7C3AED] text-white rounded-xl hover:bg-purple-700 transition-colors font-semibold text-base shadow-lg hover:shadow-xl"
+                                    className="px-8 py-3 bg-[#7C3AED] text-white rounded-xl hover:bg-[#5A31A0] transition-colors font-semibold text-base shadow-lg hover:shadow-xl"
                                 >
                                     Create New Project
                                 </button>

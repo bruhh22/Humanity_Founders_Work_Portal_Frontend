@@ -243,7 +243,7 @@ const ManagerDashboard = () => {
 
                         {/* CTA Button */}
                         <button
-                            className="px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white font-medium rounded-xl transition-colors shadow-lg shadow-purple-200 text-lg"
+                            className="px-8 py-4 bg-[#7C3AED] hover:bg-[#5A31A0] text-white font-medium rounded-xl transition-colors shadow-lg shadow-purple-200 text-lg"
                             onClick={() => navigate('/manager/create-project')}
                         >
                             Create New Project

@@ -94,7 +94,7 @@ const AddTaskModal = ({ isOpen, onClose }) => {
                     {/* Done Button */}
                     <button
                         type="submit"
-                        className="w-full py-3 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition-colors shadow-lg hover:shadow-xl"
+                        className="w-full py-3 bg-[#7C3AED] text-white font-semibold rounded-lg hover:bg-[#5A31A0] transition-colors shadow-lg hover:shadow-xl"
                     >
                         Done
                     </button>

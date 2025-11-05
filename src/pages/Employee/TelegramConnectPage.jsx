@@ -116,7 +116,7 @@ const TelegramConnectPage = () => {
                             {/* Next Button */}
                             <button
                                 onClick={handleNext}
-                                className="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-semibold py-4 rounded-[10px] flex items-center justify-center gap-2 transition-colors mt-12"
+                                className="w-full bg-[#7C3AED] hover:bg-indigo-700 text-white text-lg font-semibold py-4 rounded-[10px] flex items-center justify-center gap-2 transition-colors mt-12"
                             >
                                 Next
                                 <ArrowRight size={20} />
