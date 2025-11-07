@@ -131,10 +131,16 @@ const NewlyHiredCard = ({ employee }) => {
                 </div>
             </div>
 
-            {/* View Profile Button */}
-            <button className="w-full py-4 px-4 bg-purple-100 hover:bg-purple-200 text-[#6300EB] font-semibold rounded-xl transition-colors text-[18px">
-                View Profile
-            </button>
+            <div className='flex items-center gap-4'>
+                {/* View Profile Button */}
+                <button className="w-full py-4 px-4 bg-purple-100 hover:bg-purple-200 text-[#6300EB] font-semibold rounded-xl transition-colors text-[18px">
+                    View Profile
+                </button>
+
+                <button className="w-full py-4 px-4 bg-purple-100 hover:bg-purple-200 text-[#6300EB] font-semibold rounded-xl transition-colors text-[18px">
+                    Verify Employee
+                </button>
+            </div>
         </div>
     );
 };

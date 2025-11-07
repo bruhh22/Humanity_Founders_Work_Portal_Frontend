@@ -66,10 +66,10 @@ const EmployeeCard = ({ employee, type }) => {
 
             {/* Action Buttons */}
             <div className="flex gap-3 ">
-                <button className="flex items-center bg-[#664FAB] hover:bg-indigo-700 text-white text-[14px] py-[3px] px-[19px] rounded-2xl transition-colors font-medium">
+                <button className="flex items-center bg-[#664FAB] hover:bg-[#5A31A0] text-white text-[14px] py-[3px] px-[19px] rounded-2xl transition-colors font-medium">
                     Send mail
                 </button>
-                <button className="flex items-center bg-[#664FAB] hover:bg-indigo-700 text-white text-[14px] py-[3px] px-[19px] rounded-2xl transition-colors font-medium ">
+                <button className="flex items-center bg-[#664FAB] hover:bg-[#5A31A0] text-white text-[14px] py-[3px] px-[19px] rounded-2xl transition-colors font-medium ">
                     Schedule task
                 </button>
             </div >

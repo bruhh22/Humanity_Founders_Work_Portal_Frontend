@@ -7,7 +7,8 @@ const StatusDropdown = ({ value, onChange, className = '' }) => {
 
     const statusOptions = [
         { value: 'paid', label: 'Active and Paid', color: 'text-green-600' },
-        { value: 'unpaid', label: 'Active and Unpaid', color: 'text-red-600' }
+        { value: 'unpaid', label: 'Active and Unpaid', color: 'text-red-600' },
+        { value: 'onboarding', label: 'Onboarding', color: 'text-blue-600' }
     ];
 
     const selectedOption = statusOptions.find(opt => opt.value === value) || statusOptions[0];
@@ -42,7 +43,9 @@ const StatusDropdown = ({ value, onChange, className = '' }) => {
                                 }}
                                 className={`w-full px-4 py-3 text-left transition-colors ${option.value === 'paid'
                                     ? 'text-green-600 hover:bg-green-50'
-                                    : 'text-red-600 hover:bg-red-50'
+                                    : option.value === 'unpaid'
+                                        ? 'text-red-600 hover:bg-red-50'
+                                        : 'text-blue-600 hover:bg-blue-50'
                                     }`}
                             >
                                 {option.label}
